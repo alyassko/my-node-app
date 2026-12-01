@@ -5,7 +5,7 @@ const VARIANT = 4;
 const isEven = VARIANT % 2 === 0; 
 
 async function task2() {
-  const projectDir = path.join(__dirname, `project_${VARIANT}`);
+  let projectDir = path.join(__dirname, `project_${VARIANT}`);
 
   const folders = {
     'src': 'Исходный код проекта',
@@ -19,6 +19,15 @@ async function task2() {
   };
 
   try {
+    const results = await fs.stat(path.join(projectDir, 'data', 'results')).catch((error) => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
+    if (results) {
+      const runDir = await fs.mkdtemp(path.join(__dirname, 'lab14-run-'));
+      projectDir = path.join(runDir, `project_${VARIANT}`);
+      console.log(`Новый запуск: ${path.relative(__dirname, projectDir)}`);
+    }
     for (const [rel, description] of Object.entries(folders)) {
       const dirPath = path.join(projectDir, rel);
       await fs.mkdir(dirPath, { recursive: true }); // recursive: true — создаёт вложенные

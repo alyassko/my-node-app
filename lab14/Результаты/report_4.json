@@ -1,0 +1,84 @@
+{
+  "directory": "project_4",
+  "folders": 7,
+  "files": 16,
+  "size": {
+    "bytes": 580,
+    "kb": 0.56640625,
+    "mb": 0.000553131103515625
+  },
+  "byExtension": {
+    ".txt": {
+      "count": 8,
+      "bytes": 276,
+      "files": [
+        "data\\info.txt",
+        "data\\input\\info.txt",
+        "data\\results\\info.txt",
+        "info.txt",
+        "src\\components\\info.txt",
+        "src\\info.txt",
+        "src\\modules\\info.txt",
+        "src\\utils\\info.txt"
+      ]
+    },
+    ".md": {
+      "count": 8,
+      "bytes": 304,
+      "files": [
+        "data\\input\\README.md",
+        "data\\README.md",
+        "data\\results\\README.md",
+        "README.md",
+        "src\\components\\README.md",
+        "src\\modules\\README.md",
+        "src\\README.md",
+        "src\\utils\\README.md"
+      ]
+    }
+  },
+  "largest": [
+    {
+      "name": "src\\utils\\info.txt",
+      "size": 47
+    },
+    {
+      "name": "src\\components\\info.txt",
+      "size": 43
+    },
+    {
+      "name": "data\\results\\info.txt",
+      "size": 41
+    },
+    {
+      "name": "src\\utils\\README.md",
+      "size": 38
+    },
+    {
+      "name": "src\\README.md",
+      "size": 38
+    }
+  ],
+  "smallest": [
+    {
+      "name": "src\\info.txt",
+      "size": 25
+    },
+    {
+      "name": "data\\input\\info.txt",
+      "size": 27
+    },
+    {
+      "name": "data\\info.txt",
+      "size": 29
+    },
+    {
+      "name": "info.txt",
+      "size": 29
+    },
+    {
+      "name": "src\\modules\\info.txt",
+      "size": 35
+    }
+  ]
+}

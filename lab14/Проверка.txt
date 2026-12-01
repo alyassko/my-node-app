@@ -1,0 +1,178 @@
+node index.js all
+
+Создан файл: student_4.txt
+Содержимое файла:
+──────────────────────────────────
+Студент: Голубович Алиса
+Группа: 478
+Вариант: 4
+Дата: 2026-12-01 20:06:33
+
+Книги и фильмы:
+1. «Красный дракон» — Томас Харрис
+2. «Молчание ягнят» — Томас Харрис
+3. «Ганнибал» — Томас Харрис
+4. «Ганнибал: Восхождение» — Томас Харрис
+5. «Охотник на людей» — фильм Майкла Манна, 1986
+
+Количество записей: 10
+──────────────────────────────────
+Дерево до изменений:
+project_4
+├── data
+│   ├── input
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── output
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── info.txt
+│   └── README.md
+├── src
+│   ├── components
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── modules
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── utils
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── info.txt
+│   └── README.md
+├── temp
+│   ├── info.txt
+│   └── README.md
+├── info.txt
+└── README.md
+
+Дерево после изменений:
+project_4
+├── data
+│   ├── input
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── results
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── info.txt
+│   └── README.md
+├── src
+│   ├── components
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── modules
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── utils
+│   │   ├── info.txt
+│   │   └── README.md
+│   ├── info.txt
+│   └── README.md
+├── info.txt
+└── README.md
+Каталог: project_4
+Папок: 7
+Файлов: 16
+Размер: 580 байт, 0.57 КБ, 0.00 МБ
+.txt: 8 файлов, 276 байт
+  data\info.txt
+  data\input\info.txt
+  data\results\info.txt
+  info.txt
+  src\components\info.txt
+  src\info.txt
+  src\modules\info.txt
+  src\utils\info.txt
+.md: 8 файлов, 304 байт
+  data\input\README.md
+  data\README.md
+  data\results\README.md
+  README.md
+  src\components\README.md
+  src\modules\README.md
+  src\README.md
+  src\utils\README.md
+
+Самые большие:
+  src\utils\info.txt — 47 байт
+  src\components\info.txt — 43 байт
+  data\results\info.txt — 41 байт
+  src\utils\README.md — 38 байт
+  src\README.md — 38 байт
+
+Самые маленькие:
+  src\info.txt — 25 байт
+  data\input\info.txt — 27 байт
+  data\info.txt — 29 байт
+  info.txt — 29 байт
+  src\modules\info.txt — 35 байт
+Отчёт сохранён: report_4.json
+Обработка файла: data_4.txt, 2878207 байт
+Прогресс: 10% (10345 строк)
+Прогресс: 20% (20306 строк)
+Прогресс: 30% (30268 строк)
+Прогресс: 40% (40230 строк)
+Прогресс: 50% (50193 строк)
+Прогресс: 60% (60153 строк)
+Прогресс: 70% (70116 строк)
+Прогресс: 80% (80077 строк)
+Прогресс: 90% (90040 строк)
+Прогресс: 100% (100000 строк)
+Всего строк: 100000
+Сумма: 50148962
+Среднее: 501.49
+Минимум: 1
+Максимум: 1000
+Чётных: 50034
+Нечётных: 49966
+Результаты сохранены в processed_4.txt. Время: 0.36 с.
+Копирование: source_4 → backup_4. Файлов: 30
+1/30: file_1.txt
+2/30: file_10.txt
+3/30: file_11.txt
+4/30: file_12.js
+5/30: file_13.json
+6/30: file_14.jpg
+7/30: file_15.png
+8/30: file_16.gif
+9/30: file_17.md
+10/30: file_18.csv
+11/30: file_19.bin
+12/30: file_2.js
+13/30: file_20.txt
+14/30: file_3.json
+15/30: file_4.jpg
+16/30: file_5.png
+17/30: file_6.gif
+18/30: file_7.md
+19/30: file_8.csv
+20/30: file_9.bin
+21/30: manifest.json
+22/30: notes\item_1.txt
+23/30: notes\item_2.txt
+24/30: notes\item_3.txt
+25/30: scripts\item_1.txt
+26/30: scripts\item_2.txt
+27/30: scripts\item_3.txt
+28/30: tables\item_1.txt
+29/30: tables\item_2.txt
+30/30: tables\item_3.txt
+Скопировано файлов: 30, через поток: 22, обычным способом: 8
+Записано байт: 3038743. Время: 0.49 с.
+Совпадают: 30
+Добавлены: 0
+Удалены: 0
+Изменены: 0
+Отчёт сохранён: sync_report_4.txt
+
+node index.js sync
+
+Совпадают: 28
+Добавлены: 1
+  file_3.json
+Удалены: 1
+  extra.txt
+Изменены: 1
+  file_2.js
+Отчёт сохранён: sync_report_4.txt
