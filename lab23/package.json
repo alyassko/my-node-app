@@ -1,0 +1,22 @@
+{
+  "name": "lab23",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "connect": "node mongodb-connect.js",
+    "crud": "node mongodb-crud.js",
+    "advanced": "node --expose-gc mongodb-advanced.js",
+    "transactions": "node mongodb-transactions.js",
+    "ws": "node ws-client.js"
+  },
+  "dependencies": {
+    "@koa/bodyparser": "^6.0.0",
+    "@koa/router": "^13.1.0",
+    "koa": "^2.16.0",
+    "mongodb": "^6.17.0",
+    "ws": "^8.18.0"
+  }
+}
