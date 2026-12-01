@@ -1,0 +1,25 @@
+{
+  "name": "lab16",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "compression": "^1.8.0",
+    "express-rate-limit": "^8.1.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "csv-parse": "^6.1.0",
+    "csv-stringify": "^6.6.0",
+    "multer": "^2.0.2",
+    "swagger-ui-express": "^5.0.1",
+    "swagger-jsdoc": "^6.2.8"
+  }
+}
