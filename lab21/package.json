@@ -1,0 +1,14 @@
+{
+  "name": "lab21",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "scripts": {
+    "readable": "node stream-readable.js",
+    "writable": "node stream-writable.js",
+    "copy": "node stream-pipe.js",
+    "transform": "node stream-transform.js",
+    "start": "node stream-pipeline.js"
+  },
+  "engines": { "node": ">=22" }
+}
