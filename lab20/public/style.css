@@ -1,0 +1,8 @@
+body {
+  margin: 3rem auto;
+  max-width: 36rem;
+  padding: 0 1rem;
+  color: #1c2937;
+  background-color: #f5f7fa;
+  font: 1.1rem/1.6 system-ui, sans-serif;
+}
