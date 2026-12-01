@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+*.pem
+*.key
+certs
+secrets
+node_modules
+coverage
+verification.txt
+screenshots
+*.log
