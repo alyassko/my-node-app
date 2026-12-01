@@ -1,0 +1,10 @@
+{
+  "name": "lab12",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "scripts": {
+    "start": "node index.js",
+    "event-loop": "node event-loop-demo.js"
+  }
+}
