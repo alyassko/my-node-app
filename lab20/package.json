@@ -1,0 +1,12 @@
+{
+  "name": "lab20",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "scripts": {
+    "start": "node http-server.js",
+    "start:advanced": "node http-advanced.js",
+    "test": "node check.js"
+  },
+  "engines": { "node": ">=22" }
+}
