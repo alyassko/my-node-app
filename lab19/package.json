@@ -1,0 +1,13 @@
+{
+  "name": "lab19",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "scripts": {
+    "start": "node event-bus.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

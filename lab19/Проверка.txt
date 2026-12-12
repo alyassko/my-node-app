@@ -1,0 +1,188 @@
+Лабораторная работа №19. Голубович Алиса, группа 478.
+Результаты запуска и проверок.
+
+> node events-basic.js
+=== Демонстрация EventEmitter ===
+[greet] Привет, Иван!
+[info] Группа: 478
+[bye] До свидания!
+Событие unknown без слушателей: false
+Событие greet со слушателями: true
+Код завершения: 0
+
+> node events-once.js
+=== Сравнение on и once ===
+[tick #1] on-слушатель
+[tick #1] once-слушатель
+[tick #2] on-слушатель
+[tick #3] on-слушатель
+Вызовов через on: 3, через once: 1
+
+=== Порядок подписки ===
+1. Первый слушатель (группа 478)
+2. Второй слушатель
+3. Третий слушатель
+Список слушателей: first, second, third
+До удаления: 3
+После removeListener: 2
+После removeAllListeners: 0
+Код завершения: 0
+
+> node events-class.js
+[EVENT] [478] Соединение установлено
+[EVENT] [478] SELECT * FROM students → строк: 2
+[EVENT] [478] INSERT INTO students VALUES ('Мария') → добавлено: 1
+[EVENT] [478] Соединение закрыто
+[EVENT] [478] Ошибка: Connection timeout
+Код завершения: 0
+
+> node events-class.js --unhandled
+stderr:
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: Connection timeout
+    at Object.<anonymous> (.\events-class.js:44:14)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+Emitted 'error' event on DatabaseConnection instance at:
+    at DatabaseConnection.error (.\events-class.js:35:10)
+    at Object.<anonymous> (.\events-class.js:44:8)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.3
+Код завершения: 1
+
+> node events-advanced.js
+=== Система плагинов ===
+[478] [newListener] Подписка: removeListener (анонимная)
+[478] [newListener] Подписка: plugin:registered (анонимная)
+[478] [newListener] Подписка: plugin:removed (анонимная)
+[478] [newListener] Подписка: log (logger)
+[478] [PLUGIN] Зарегистрирован: LoggerPlugin
+[478] [newListener] Подписка: alert (alert)
+[478] [PLUGIN] Зарегистрирован: AlertPlugin
+[478] Проверка подписки
+[478] [removeListener] Отписка: log (logger)
+[478] [PLUGIN] Удалён: LoggerPlugin
+
+=== Накопление слушателей ===
+Слушателей до добавления: 10
+После добавления: 1010
+После удаления добавленных слушателей: 10
+После removeAllListeners: 0
+
+=== Асинхронные слушатели ===
+[478] emit вернул результат, слушатель ещё работает
+[478] Асинхронный слушатель завершён
+Код завершения: 0
+
+> node event-bus.js --demo
+=== EventBus. Группа 478 ===
+
+--- Приоритеты ---
+[10] Привет, Иван!
+[5] Привет, Иван!
+[0] Привет, Иван!
+
+--- Wildcard ---
+[10] Привет, Алиса!
+[5] Привет, Алиса!
+[0] Привет, Алиса!
+[onAny] greet ["Алиса"]
+[onAny] info ["478"]
+
+--- Одноразовый слушатель ---
+[tick] Вызов 1
+[onAny] tick [1]
+[tick] Вызов 2
+[onAny] tick [2]
+[tick] Вызов 3
+[onAny] tick [3]
+Вызовов once: 1
+
+--- Обработка ошибок ---
+[onAny] error [{},"test"]
+[onAny] test []
+
+--- Метрики ---
+{
+  "group": "478",
+  "events": {
+    "greet": 2,
+    "info": 1,
+    "tick": 3,
+    "test": 1,
+    "error": 1
+  },
+  "eventLastAt": {
+    "greet": "2026-12-01T15:11:25.629Z",
+    "info": "2026-12-01T15:11:25.629Z",
+    "tick": "2026-12-01T15:11:25.629Z",
+    "test": "2026-12-01T15:11:25.629Z",
+    "error": "2026-12-01T15:11:25.630Z"
+  },
+  "total": 8,
+  "lastAt": "2026-12-01T15:11:25.630Z",
+  "listeners": {
+    "error": 1,
+    "greet": 3,
+    "tick": 1,
+    "test": 1
+  }
+}
+stderr:
+[ERROR] [478] test: Проверочная ошибка
+Код завершения: 0
+
+> Локальные HTTP-запросы к маршрутам /os и /metrics
+GET /os — 200
+{
+  "platform": "win32",
+  "freeMemory": 4365144064,
+  "totalMemory": 16869548032,
+  "uptime": 23237.046
+}
+
+GET /metrics — 200
+{
+  "group": "478",
+  "events": {
+    "request": 2,
+    "system": 1
+  },
+  "eventLastAt": {
+    "request": "2026-12-01T15:11:25.807Z",
+    "system": "2026-12-01T15:11:25.792Z"
+  },
+  "total": 3,
+  "lastAt": "2026-12-01T15:11:25.807Z",
+  "listeners": {}
+}
+Код завершения: 0
+
+> node --test
+✔ приоритет, порядок при равенстве, wildcard, once и off (3.4433ms)
+✔ ошибки слушателей передаются в error (0.2674ms)
+✔ HTTP возвращает системные данные и учитывает запросы в метриках (83.6809ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.2328
+Код завершения: 0
