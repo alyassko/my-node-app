@@ -1,0 +1,88 @@
+HTTPS-сервер запущен на порту 62344. Группа 478
+HTTP-сервер запущен на порту 62345. Группа 478
+
+1. Главная, страница студента и 404
+GET / → 200 478
+GET /about → 200 Голубович Алиса
+GET /unknown → 404 404 Not Found
+
+2. Заголовки
+GET /headers → 200 {"headers":{"host":"127.0.0.1:62345","connection":"keep-alive"},"method":"GET","url":"/headers","httpVersion":"1.1"}
+GET /headers с User-Agent: Lab20/1.0 → 200 {"headers":{"user-agent":"Lab20/1.0","host":"127.0.0.1:62345","connection":"keep-alive"},"method":"GET","url":"/headers","httpVersion":"1.1"}
+HEAD /headers/set (как curl -I) → 200 {"x-powered-by":"Node.js","x-group":"478","cache-control":"no-cache","x-example":"lab20","content-type":"text/html; charset=utf-8","content-length":"195","date":"Tue, 01 Dec 2026 15:07:55 GMT","connection":"keep-alive","keep-alive":"timeout=5"}
+GET /headers/check → 200 {"hasContentType":true,"hasXGroup":true,"hasUnknown":false,"group":"478"}
+
+3. Тело запроса
+POST /echo (JSON) → 200 {"message":"Hello","group":"478"}
+POST /echo (text/plain) → 200 Привет!
+POST /form → 200 {"name":"Алиса","group":"478"}
+POST /echo (двоичные данные) → 200 00ff8504
+POST /echo (1 МБ + 1 байт) → 413 Payload Too Large
+
+4. Маршруты и API
+GET /users/42/posts/7 → 200 {"userId":"42","postId":"7"}
+GET /search?q=node%20js → 200 {"q":"node js","limit":10}
+GET /api/students → 200 [{"id":1,"name":"Голубович Алиса","group":"478"},{"id":2,"name":"Мария","group":"479"}]
+GET /api/students повторно → 200 X-Cache: HIT
+GET /api/students с фильтром → 200 [{"id":1,"name":"Голубович Алиса","group":"478"}]
+GET /api/students/1 → 200 {"id":1,"name":"Голубович Алиса","group":"478"}
+POST /api/students → 201 {"id":3,"name":"Анна","group":"478"}
+GET /api/students после POST → 200 X-Cache: MISS
+PUT /api/students/3 → 200 {"id":3,"name":"Анна Соколова","group":"478"}
+DELETE /api/students/3 → 200 {"deleted":true,"id":3}
+PATCH /api/students/1 → 405 Method Not Allowed
+
+5. Статика, кэш, HTTPS и поток
+GET /static/index.html → 200 HTML получен
+HEAD /static/style.css → 200 ETag: W/"9e-1a2322086ce"
+GET /static/style.css с If-None-Match → 304
+GET /static/style.css с If-Modified-Since → 304
+Запрос к файлу за пределами public → 403 Forbidden
+HTTPS GET / (сертификат проверен) → 200
+GET /stream → 200 104857600 байт
+Некорректный HTTP-запрос → 400
+GET /metrics → 200 {"group":"478","total":31,"byMethod":{"GET":19,"HEAD":2,"POST":6,"PUT":1,"DELETE":1,"PATCH":1,"UNKNOWN":1},"byStatus":{"200":23,"201":1,"304":2,"400":1,"403":1,"404":1,"405":1,"413":1},"uptime":0}
+
+Лог сервера
+HTTPS-сервер запущен на порту 62344. Группа 478
+HTTP-сервер запущен на порту 62345. Группа 478
+[2026-12-01 15:07:55] [478] GET / 200
+[2026-12-01 15:07:55] [478] GET /about 200
+[2026-12-01 15:07:55] [478] GET /unknown 404
+[2026-12-01 15:07:55] [478] GET /headers 200
+[2026-12-01 15:07:55] [478] GET /headers 200
+[2026-12-01 15:07:55] [478] HEAD /headers/set 200
+[2026-12-01 15:07:55] [478] GET /headers/check 200
+[2026-12-01 15:07:55] [478] POST /echo 200 | тело 19 байт
+[2026-12-01 15:07:55] [478] POST /echo 200 | тело 13 байт
+[2026-12-01 15:07:55] [478] POST /form 200 | тело 45 байт
+[2026-12-01 15:07:55] [478] POST /echo 200 | тело 4 байт
+[2026-12-01 15:07:55] [478] POST /echo 413 | тело 1048577 байт
+[2026-12-01 15:07:55] [478] GET /users/42/posts/7 200
+[2026-12-01 15:07:55] [478] GET /search?q=node%20js 200
+[2026-12-01 15:07:55] [478] GET /api/students 200
+[2026-12-01 15:07:55] [478] GET /api/students 200
+[2026-12-01 15:07:55] [478] GET /api/students?group=478 200
+[2026-12-01 15:07:55] [478] GET /api/students/1 200
+[2026-12-01 15:07:55] [478] POST /api/students 201 | тело 19 байт
+[2026-12-01 15:07:55] [478] GET /api/students 200
+[2026-12-01 15:07:55] [478] PUT /api/students/3 200 | тело 36 байт
+[2026-12-01 15:07:55] [478] DELETE /api/students/3 200
+[2026-12-01 15:07:55] [478] PATCH /api/students/1 405
+[2026-12-01 15:07:55] [478] GET /static/index.html 200
+[2026-12-01 15:07:55] [478] HEAD /static/style.css 200
+[2026-12-01 15:07:55] [478] GET /static/style.css 304
+[2026-12-01 15:07:55] [478] GET /static/style.css 304
+[2026-12-01 15:07:55] [478] GET /static/../example.txt 403
+[2026-12-01 15:07:55] [478] GET / 200
+[STREAM] 25% (26214400/104857600 байт)
+[STREAM] 50% (52428800/104857600 байт)
+[STREAM] 75% (78643200/104857600 байт)
+[STREAM] 100% (104857600/104857600 байт)
+[2026-12-01 15:07:55] [478] GET /stream 200
+[2026-12-01 15:07:55] [478] UNKNOWN - 400
+[2026-12-01 15:07:55] [478] GET /metrics 200
+Закрываем серверы...
+Серверы остановлены.
+
+Все проверки пройдены.
