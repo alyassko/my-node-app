@@ -1,0 +1,245 @@
+Лабораторная работа № 23
+Голубович Алиса, группа 478, вариант 4
+Вывод команд на локальном MongoDB 7.0.24.
+
+> node init-replica.js 127.0.0.1:27028
+Реплика-сет rs0 уже создан
+Primary: 127.0.0.1:27028
+MongoDB готова. Проверьте URI подключения в .env.
+
+> node --expose-gc mongodb-connect.js
+Клиент с одним рабочим соединением: {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: new Timestamp({ t: 1796137909, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: 0
+    }
+  },
+  operationTime: new Timestamp({ t: 1796137909, i: 1 })
+}
+[HEARTBEAT] serverHeartbeatSucceeded 127.0.0.1:27028 2026-12-01T15:11:52.495Z
+MongoClient с пулом до 10 соединений: {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: new Timestamp({ t: 1796137909, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: 0
+    }
+  },
+  operationTime: new Timestamp({ t: 1796137909, i: 1 })
+}
+Версия: 7.0.24 база: bbmo_01_23 пользователь: локальный запуск без аутентификации
+Доступные базы: [ 'admin', 'bbmo_01_23', 'config', 'local' ]
+Коллекции: [ 'students', 'advanced_students', 'groups' ]
+[HEARTBEAT] serverHeartbeatSucceeded 127.0.0.1:27028 2026-12-01T15:11:54.009Z
+[HEARTBEAT] serverHeartbeatSucceeded 127.0.0.1:27028 2026-12-01T15:11:55.010Z
+Клиенты закрыты
+
+> node --expose-gc mongodb-crud.js
+INSERT: new ObjectId('6b0ee3bc094df2abd5ea2365') {
+  '0': new ObjectId('6b0ee3bc094df2abd5ea2366'),
+  '1': new ObjectId('6b0ee3bc094df2abd5ea2367'),
+  '2': new ObjectId('6b0ee3bc094df2abd5ea2368')
+}
+Все записи текущего запуска:
+┌─────────┬──────────────────────────────────────────┬────────────────────────────────────────┬───────────────────┬──────────────┬────────┬───────┬──────────────────────────┐
+│ (index) │ _id                                      │ run                                    │ name              │ group_name   │ course │ grade │ created_at               │
+├─────────┼──────────────────────────────────────────┼────────────────────────────────────────┼───────────────────┼──────────────┼────────┼───────┼──────────────────────────┤
+│ 0       │ new ObjectId('6b0ee3bc094df2abd5ea2365') │ '12dee6be-d0a3-4a41-9569-281edd72aca6' │ 'Голубович Алиса' │ 'ББМО-01-23' │ 2      │ 4.5   │ 2026-12-01T15:11:56.208Z │
+│ 1       │ new ObjectId('6b0ee3bc094df2abd5ea2366') │ '12dee6be-d0a3-4a41-9569-281edd72aca6' │ 'Иван'            │ 'ББМО-01-23' │ 2      │ 4.1   │ 2026-12-01T15:11:56.216Z │
+│ 2       │ new ObjectId('6b0ee3bc094df2abd5ea2367') │ '12dee6be-d0a3-4a41-9569-281edd72aca6' │ 'Мария'           │ 'ББМО-01-23' │ 2      │ 2.8   │ 2026-12-01T15:11:56.216Z │
+│ 3       │ new ObjectId('6b0ee3bc094df2abd5ea2368') │ '12dee6be-d0a3-4a41-9569-281edd72aca6' │ 'Пётр'            │ 'ББМО-01-23' │ 1      │ 4.7   │ 2026-12-01T15:11:56.216Z │
+└─────────┴──────────────────────────────────────────┴────────────────────────────────────────┴───────────────────┴──────────────┴────────┴───────┴──────────────────────────┘
+Группа, сортировка по оценкам, вторая страница:
+┌─────────┬──────────────────────────────────────────┬────────────────────────────────────────┬─────────┬──────────────┬────────┬───────┬──────────────────────────┐
+│ (index) │ _id                                      │ run                                    │ name    │ group_name   │ course │ grade │ created_at               │
+├─────────┼──────────────────────────────────────────┼────────────────────────────────────────┼─────────┼──────────────┼────────┼───────┼──────────────────────────┤
+│ 0       │ new ObjectId('6b0ee3bc094df2abd5ea2366') │ '12dee6be-d0a3-4a41-9569-281edd72aca6' │ 'Иван'  │ 'ББМО-01-23' │ 2      │ 4.1   │ 2026-12-01T15:11:56.216Z │
+│ 1       │ new ObjectId('6b0ee3bc094df2abd5ea2367') │ '12dee6be-d0a3-4a41-9569-281edd72aca6' │ 'Мария' │ 'ББМО-01-23' │ 2      │ 2.8   │ 2026-12-01T15:11:56.216Z │
+└─────────┴──────────────────────────────────────────┴────────────────────────────────────────┴─────────┴──────────────┴────────┴───────┴──────────────────────────┘
+findOne: {
+  _id: new ObjectId('6b0ee3bc094df2abd5ea2365'),
+  run: '12dee6be-d0a3-4a41-9569-281edd72aca6',
+  name: 'Голубович Алиса',
+  group_name: 'ББМО-01-23',
+  course: 2,
+  grade: 4.5,
+  created_at: 2026-12-01T15:11:56.208Z
+}
+┌─────────┬───────────────────┬───────┐
+│ (index) │ name              │ grade │
+├─────────┼───────────────────┼───────┤
+│ 0       │ 'Голубович Алиса' │ 4.5   │
+│ 1       │ 'Иван'            │ 4.1   │
+│ 2       │ 'Мария'           │ 2.8   │
+│ 3       │ 'Пётр'            │ 4.7   │
+└─────────┴───────────────────┴───────┘
+JSON в байтах, все поля и проекция: 788 152
+UPDATE: 1 1
+UPDATE: 4 4
+deleteOne: 1
+deleteMany: 1
+
+> node --expose-gc mongodb-transactions.js
+Реплика-сет: rs0 primary: 127.0.0.1:27028 узлы: [ '127.0.0.1:27028' ]
+COMMIT: вставлены две строки, оценка обновлена
+ABORT: повтор уникального ключа, документ после отката: null
+[CHANGE] insert 6b0ee3bcba7207aaefdfe3e6 Анна
+[CHANGE] update 6b0ee3bcba7207aaefdfe3e6 Анна
+[CHANGE] replace 6b0ee3bcba7207aaefdfe3e6 Анна Ким
+[CHANGE] delete 6b0ee3bcba7207aaefdfe3e6 
+Поток закрыт
+primary: 1.95 мс
+primaryPreferred: 2.39 мс
+secondary: узел отсутствует
+secondaryPreferred: 1.85 мс
+nearest: 2.05 мс
+
+> node --expose-gc mongodb-advanced.js
+Первая запись через next(): {
+  _id: 1,
+  name: 'Иван Сидоров 0',
+  email: 'student0@example.com',
+  group_name: 'ББМО-01-23',
+  course: 1,
+  grade: 2.5,
+  created_at: 2026-12-01T15:07:47.798Z
+}
+Курсор: 1000000 строк; 5700 мс; 105.65 МБ прироста, средний балл 3.75
+Курсор (выборка для сравнения): 50000 строк; 262 мс; 84.82 МБ
+toArray: 50000 строк; 271 мс; 54.91 МБ прироста
+┌─────────┬──────────────┬────────────────────┐
+│ (index) │ _id          │ average            │
+├─────────┼──────────────┼────────────────────┤
+│ 0       │ 'ББМО-01-23' │ 3.7499788500422997 │
+│ 1       │ 'ББМО-02-23' │ 3.7499822999823005 │
+│ 2       │ 'ББМО-03-23' │ 3.7499824499824497 │
+└─────────┴──────────────┴────────────────────┘
+┌─────────┬─────┬────────┐
+│ (index) │ _id │ n      │
+├─────────┼─────┼────────┤
+│ 0       │ 1   │ 250000 │
+│ 1       │ 2   │ 250000 │
+│ 2       │ 3   │ 250000 │
+│ 3       │ 4   │ 250000 │
+└─────────┴─────┴────────┘
+┌─────────┬────────────────────┬───────┐
+│ (index) │ name               │ grade │
+├─────────┼────────────────────┼───────┤
+│ 0       │ 'Анна Ким 501'     │ 5     │
+│ 1       │ 'Анна Ким 1254'    │ 5     │
+│ 2       │ 'Анна Ким 2007'    │ 5     │
+│ 3       │ 'Анна Ким 1505'    │ 5     │
+│ 4       │ 'Иван Сидоров 250' │ 5     │
+│ 5       │ 'Анна Ким 1756'    │ 5     │
+│ 6       │ 'Анна Ким 2509'    │ 5     │
+│ 7       │ 'Анна Ким 2258'    │ 5     │
+│ 8       │ 'Анна Ким 1003'    │ 5     │
+│ 9       │ 'Анна Ким 752'     │ 5     │
+└─────────┴────────────────────┴───────┘
+[
+  {
+    _id: 'ББМО-01-23',
+    students: 333334,
+    groupData: [
+      {
+        _id: [ObjectId],
+        group_name: 'ББМО-01-23',
+        curator: 'Куратор ББМО-01-23'
+      }
+    ]
+  },
+  {
+    _id: 'ББМО-03-23',
+    students: 333333,
+    groupData: [
+      {
+        _id: [ObjectId],
+        group_name: 'ББМО-03-23',
+        curator: 'Куратор ББМО-03-23'
+      }
+    ]
+  },
+  {
+    _id: 'ББМО-02-23',
+    students: 333333,
+    groupData: [
+      {
+        _id: [ObjectId],
+        group_name: 'ББМО-02-23',
+        curator: 'Куратор ББМО-02-23'
+      }
+    ]
+  }
+]
+Индекс: group_name_1
+Индекс: group_name_1_grade_-1
+Индекс: email_1
+Индекс: name_text
+Без индекса { time_ms: 594, docsExamined: 1000000, returned: 13280 }
+С индексом { time_ms: 41, docsExamined: 13280, returned: 13280 }
+┌─────────┬───────────────────────┬────────────────────┐
+│ (index) │ name                  │ score              │
+├─────────┼───────────────────────┼────────────────────┤
+│ 0       │ 'Иван Сидоров 158590' │ 0.6666666666666666 │
+│ 1       │ 'Иван Сидоров 562210' │ 0.6666666666666666 │
+│ 2       │ 'Иван Сидоров 162690' │ 0.6666666666666666 │
+│ 3       │ 'Иван Сидоров 693870' │ 0.6666666666666666 │
+│ 4       │ 'Иван Сидоров 336260' │ 0.6666666666666666 │
+└─────────┴───────────────────────┴────────────────────┘
+
+> node mongodb-connect.js с неверным портом
+Ошибка подключения: MongoServerSelectionError
+Клиенты закрыты
+
+Результаты запросов через Koa и WebSocket
+GET /students?limit=1 200 X-Cache=MISS {"data":[],"pagination":{"total":0,"limit":1,"offset":0,"pages":0}}
+GET /students?limit=1 200 X-Cache=HIT {"data":[],"pagination":{"total":0,"limit":1,"offset":0,"pages":0}}
+POST /students/batch 201  {"inserted":1,"transaction":"committed"}
+GET /students?limit=1 200 X-Cache=MISS {"data":[{"_id":"6b0ee37f19a2448c408d8c04","name":"Анна Цой","group_name":"ББМО-01-23","course":4,"grade":4.75,"email":"f915343b-a452-48cb-b861-956c1a54ae49@example.com","created_at":"2026-12-01T15:10:55.996Z"}],"pagination":{"total":1,"limit":1,"offset":0,"pages":1}}
+POST /students/batch 409  {"error":"Такой email уже есть","status":409}
+GET /students/stats 200 X-Cache=MISS {"total":1,"averageGrade":4.75,"byGroup":{"ББМО-01-23":1},"byCourse":{"4":1}}
+После отката число записей не изменилось: 1
+GET /students?course=4&sort=-grade 200 X-Cache=MISS {"data":[{"_id":"6b0ee37f19a2448c408d8c04","name":"Анна Цой","group_name":"ББМО-01-23","course":4,"grade":4.75,"email":"f915343b-a452-48cb-b861-956c1a54ae49@example.com","created_at":"2026-12-01T15:10:55.996Z"}],"pagination":{"total":1,"limit":10,"offset":0,"pages":1}}
+GET /students/6b0ee37f19a2448c408d8c04 200 X-Cache=MISS {"data":{"_id":"6b0ee37f19a2448c408d8c04","name":"Анна Цой","group_name":"ББМО-01-23","course":4,"grade":4.75,"email":"f915343b-a452-48cb-b861-956c1a54ae49@example.com","created_at":"2026-12-01T15:10:55.996Z"}}
+PUT /students/6b0ee37f19a2448c408d8c04 200  {"data":{"_id":"6b0ee37f19a2448c408d8c04","name":"Анна Цой","group_name":"ББМО-01-23","course":4,"grade":4.9,"email":"f915343b-a452-48cb-b861-956c1a54ae49@example.com","created_at":"2026-12-01T15:10:55.996Z"}}
+GET /students/search?q=%D0%90%D0%BD%D0%BD%D0%B0 200 X-Cache=MISS {"found":1,"data":[{"_id":"6b0ee37f19a2448c408d8c04","name":"Анна Цой","group_name":"ББМО-01-23","course":4,"grade":4.9,"email":"f915343b-a452-48cb-b861-956c1a54ae49@example.com","created_at":"2026-12-01T15:10:55.996Z","score":0.75}]}
+DELETE /students/6b0ee37f19a2448c408d8c04 204  
+GET /students/6b0ee37f19a2448c408d8c04 404  {"error":"Студент не найден","status":404}
+GET /metrics 200  {"requests":12,"averageMs":12.747091666667984,"errors":2,"cache":{"hits":1,"misses":7,"entries":0,"ttlSeconds":60}}
+WebSocket: [{"operation":"insert","id":"6b0ee37f19a2448c408d8c04","data":{"name":"Анна Цой","grade":4.75}},{"operation":"update","id":"6b0ee37f19a2448c408d8c04","data":{"name":"Анна Цой","grade":4.9},"fields":{"grade":4.9}},{"operation":"delete","id":"6b0ee37f19a2448c408d8c04"}]
+Проверка API прошла
+
+События сервера
+[CHANGE] delete 6b0ee37f19a2448c408d8c04
+[2026-12-01T15:10:56.082Z] [ББМО-01-23] GET /api/students/6b0ee37f19a2448c408d8c04 404 (1.61 ms)
+[2026-12-01T15:10:56.085Z] [ББМО-01-23] GET /api/metrics 200 (0.20 ms)
+[CHANGE] insert 6b0ee3bc094df2abd5ea2365
+[CHANGE] insert 6b0ee3bc094df2abd5ea2366
+[CHANGE] insert 6b0ee3bc094df2abd5ea2367
+[CHANGE] insert 6b0ee3bc094df2abd5ea2368
+[CHANGE] update 6b0ee3bc094df2abd5ea2365
+[CHANGE] update 6b0ee3bc094df2abd5ea2365
+[CHANGE] update 6b0ee3bc094df2abd5ea2366
+[CHANGE] update 6b0ee3bc094df2abd5ea2367
+[CHANGE] update 6b0ee3bc094df2abd5ea2368
+[CHANGE] delete 6b0ee3bc094df2abd5ea2365
+[CHANGE] delete 6b0ee3bc094df2abd5ea2367
+[CHANGE] delete 6b0ee3bc094df2abd5ea2366
+[CHANGE] delete 6b0ee3bc094df2abd5ea2368
+[CHANGE] insert 6b0ee3bcba7207aaefdfe3e3
+[CHANGE] insert 6b0ee3bcba7207aaefdfe3e4
+[CHANGE] update 6b0ee3bcba7207aaefdfe3e3
+[CHANGE] insert 6b0ee3bcba7207aaefdfe3e6
+[CHANGE] update 6b0ee3bcba7207aaefdfe3e6
+[CHANGE] replace 6b0ee3bcba7207aaefdfe3e6
+[CHANGE] delete 6b0ee3bcba7207aaefdfe3e6
+[CHANGE] delete 6b0ee3bcba7207aaefdfe3e3
+[CHANGE] delete 6b0ee3bcba7207aaefdfe3e4
+
+Повторная проверка перед публикацией, 2 декабря 2026 г.
+Чистая установка зависимостей, команды лабораторной и проверка REST API прошли.
+У неизвестного маршрута HTTP-статус 404. Создание, обновление и удаление проверены в учебной базе.
