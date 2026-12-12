@@ -1,0 +1,191 @@
+Лабораторная работа №17. Голубович Алиса, группа 478.
+Результаты запуска и проверок.
+
+1. Позиционные аргументы
+
+> node basic.js
+Использование: node basic.js <команда> [аргументы]
+  greet <имя>  поприветствовать пользователя
+  info         вывести информацию о группе
+Код завершения: 0
+
+> node basic.js greet Иван
+Привет, Иван! Добро пожаловать в CLI-приложение группы 478.
+Код завершения: 0
+
+> node basic.js info
+Группа: 478
+Студент: Голубович Алиса
+Лабораторная работа: №17
+Дата: 01.12.2026
+Код завершения: 0
+
+> node basic.js unknown
+stderr:
+Ошибка: неизвестная команда "unknown"
+Для справки используйте: node basic.js --help
+Код завершения: 1
+
+2. Работа с опциями
+
+> node bin/my-cli.js --help
+Usage: my-cli [options] [command]
+
+CLI для лабораторной работы №17
+
+Options:
+  -V, --version              output the version number
+  -v, --verbose              подробный вывод
+  -h, --help                 display help for command
+
+Commands:
+  generate [options]         сгенерировать отчёт
+  convert [options] <input>  преобразовать JSON в отчёт
+  init [options]             создать проект
+  process [options]          посчитать размер и строки файлов
+  build [options]            собрать проект
+  test [options]             проверить проект
+  deploy [options]           локально развернуть сборку
+  help [command]             display help for command
+Код завершения: 0
+
+> node bin/my-cli.js generate --help
+Usage: my-cli generate [options]
+
+сгенерировать отчёт
+
+Options:
+  -t, --type <type>    формат: html, pdf, json, csv (default: "html")
+  -o, --output <path>  путь к результату
+  -f, --force          перезаписать файл
+  --dry-run            проверить без записи
+  -h, --help           display help for command
+Код завершения: 0
+
+> node bin/my-cli.js generate --dry-run
+Проверка: отчёт будет сохранён в ./output.html
+Код завершения: 0
+
+> node bin/my-cli.js generate --type unknown
+stderr:
+✖ Ошибка: Недопустимый тип отчёта "unknown". Допустимо: html, pdf, json, csv
+Код завершения: 1
+
+> node .\bin\my-cli.js generate -t pdf -o report.pdf --verbose
+Отчёт сохранён: report.pdf
+stderr:
+Формат отчёта: pdf
+Код завершения: 0
+
+> node bin/my-cli.js --version
+1.0.0
+Код завершения: 0
+
+3. Запуск с флагами и через stdin
+
+> node .\bin\my-cli.js init --name my-app --type cli --typescript --prettier --git
+Проект "my-app" создан: .\my-app
+Тип: CLI-утилита
+Опции: TypeScript, Prettier
+Git: да
+Код завершения: 0
+
+> node .\bin\my-cli.js init --no-interactive
+stderr:
+✖ Ошибка: В неинтерактивном режиме укажите --name и --type
+Код завершения: 1
+
+> 'pipe-app' | my-cli init --no-interactive --type cli
+Проект "pipe-app" создан: .\pipe-app
+Тип: CLI-утилита
+Опции: нет
+Git: нет
+Код завершения: 0
+
+4. Вывод и потоки
+
+> node bin/my-cli.js process --files samples/*.txt
+[
+  {
+    "path": "samples\\a.txt",
+    "bytes": 54,
+    "lines": 2
+  },
+  {
+    "path": "samples\\b.txt",
+    "bytes": 38,
+    "lines": 1
+  }
+]
+Код завершения: 0
+
+> node bin/my-cli.js process --files samples/a.txt missing.txt
+[
+  {
+    "path": "samples/a.txt",
+    "bytes": 54,
+    "lines": 2
+  }
+]
+stderr:
+✖ missing.txt: файл не найден
+⚠ Пропущено файлов: 1
+Код завершения: 1
+
+> node bin/my-cli.js process
+Код завершения: 0
+
+5. Локальная сборка, проверки и автономный бинарник
+
+> node .\bin\my-cli.js build --config my-app/config.json
+Результат: .\my-app\dist\my-app.cjs
+Код завершения: 0
+
+> node .\bin\my-cli.js test --config my-app/config.json
+Пройдено: 2/2
+Код завершения: 0
+
+> node .\bin\my-cli.js deploy --config my-app/config.json --env production --force
+Локальное развёртывание: .\my-app\.deploy\production\my-app.cjs
+Код завершения: 0
+
+> $env:NODE_ENV = 'production'; my-cli build
+stderr:
+✖ Ошибка: Файл конфигурации не найден. Укажите путь через --config: config.json
+Код завершения: 1
+
+> $env:NODE_ENV = 'development'; my-cli build
+stderr:
+✖ Ошибка: Error: Файл конфигурации не найден. Укажите путь через --config: config.json
+    at readConfig (./services/project.js:40:40)
+    at async Command.buildCommand (./commands/build.js:5:18)
+    at async Command.parseAsync (.\node_modules\.pnpm\commander@14.0.3\node_modules\commander\lib\command.js:1122:5)
+Код завершения: 1
+
+> npm test
+
+
+  my-cli
+    √ выводит справку, версию и возвращает код 1 при ошибке (1979ms)
+    √ не записывает результат в режиме dry-run (480ms)
+    √ поддерживает stdin и полный локальный цикл с подтверждением (3610ms)
+    √ разносит результат и ошибки по потокам (685ms)
+
+  сервисы
+    √ проверяет допустимость имени без записи на диск
+    √ формирует JSON, HTML, CSV и PDF
+
+
+  6 passing (7s)
+Код завершения: 0
+
+> .\dist\my-cli.exe --version (Node.js отсутствует в PATH)
+1.0.0
+Код завершения: 0
+
+> .\dist\my-cli.exe init --name exe-demo --type cli
+Проект "exe-demo" создан: .\exe-demo
+Тип: CLI-утилита
+Опции: нет
+Git: нет
+Код завершения: 0
