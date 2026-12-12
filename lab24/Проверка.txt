@@ -1,0 +1,127 @@
+npm run lint
+
+> lab24@1.0.0 lint
+> eslint src tests scripts migrations
+
+
+
+npm run test:coverage
+
+> lab24@1.0.0 test:coverage
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage
+
+(node:6892) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":30,"time":1796138107708,"pid":6892,"method":"POST","path":"/api/auth/register","status":"201","ms":95,"msg":"HTTP"}
+{"level":30,"time":1796138107784,"pid":6892,"method":"POST","path":"/api/auth/register","status":"201","ms":67,"msg":"HTTP"}
+{"level":30,"time":1796138107857,"pid":6892,"email":"another@example.com","success":true,"msg":"Попытка входа"}
+{"level":30,"time":1796138107859,"pid":6892,"method":"POST","path":"/api/auth/login","status":"200","ms":70,"msg":"HTTP"}
+{"level":30,"time":1796138107869,"pid":6892,"userId":"6b0ee47bfdd8a9daec73fc8a","msg":"Профиль создан"}
+{"level":30,"time":1796138107873,"pid":6892,"userId":"6b0ee47bfdd8a9daec73fc8a","simulated":true,"msg":"Уведомление email"}
+{"level":30,"time":1796138107873,"pid":6892,"method":"POST","path":"/api/users","status":"201","ms":10,"msg":"HTTP"}
+{"level":30,"time":1796138108007,"pid":6892,"method":"POST","path":"/api/auth/register","status":"409","ms":64,"msg":"HTTP"}
+{"level":30,"time":1796138108074,"pid":6892,"email":"alice@example.com","success":true,"msg":"Попытка входа"}
+{"level":30,"time":1796138108076,"pid":6892,"method":"POST","path":"/api/auth/login","status":"200","ms":66,"msg":"HTTP"}
+{"level":30,"time":1796138108142,"pid":6892,"email":"alice@example.com","success":false,"msg":"Попытка входа"}
+{"level":30,"time":1796138108143,"pid":6892,"method":"POST","path":"/api/auth/login","status":"401","ms":64,"msg":"HTTP"}
+{"level":30,"time":1796138108148,"pid":6892,"email":"absent@example.com","success":false,"msg":"Попытка входа"}
+{"level":30,"time":1796138108148,"pid":6892,"method":"POST","path":"/api/auth/login","status":"401","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108155,"pid":6892,"method":"POST","path":"/api/users","status":"401","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108161,"pid":6892,"method":"POST","path":"/api/users","status":"401","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108174,"pid":6892,"method":"POST","path":"/api/auth/refresh","status":"200","ms":7,"msg":"HTTP"}
+{"level":30,"time":1796138108180,"pid":6892,"method":"POST","path":"/api/auth/refresh","status":"401","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108188,"pid":6892,"method":"POST","path":"/api/auth/logout","status":"204","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108194,"pid":6892,"method":"POST","path":"/api/auth/refresh","status":"401","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108201,"pid":6892,"method":"GET","path":"/api/users/:id","status":"200","ms":3,"msg":"HTTP"}
+{"level":30,"time":1796138108207,"pid":6892,"method":"GET","path":"/api/users/:id","status":"404","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108213,"pid":6892,"method":"GET","path":"/api/users/:id","status":"404","ms":3,"msg":"HTTP"}
+{"level":30,"time":1796138108217,"pid":6892,"method":"POST","path":"/api/users","status":"401","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108221,"pid":6892,"method":"GET","path":"/api/admin/users","status":"403","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108230,"pid":6892,"method":"GET","path":"/api/admin/users","status":"200","ms":5,"msg":"HTTP"}
+{"level":30,"time":1796138108237,"pid":6892,"method":"POST","path":"/api/users","status":"409","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108242,"pid":6892,"method":"POST","path":"/api/users","status":"400","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108250,"pid":6892,"method":"PUT","path":"/api/users/:id","status":"403","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108264,"pid":6892,"userId":"6b0ee47bfdd8a9daec73fc8a","msg":"Профиль обновлён"}
+{"level":30,"time":1796138108265,"pid":6892,"method":"PUT","path":"/api/users/:id","status":"200","ms":10,"msg":"HTTP"}
+{"level":30,"time":1796138108273,"pid":6892,"method":"DELETE","path":"/api/users/:id","status":"403","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108293,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc8d","msg":"Профиль создан"}
+{"level":30,"time":1796138108295,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc8d","simulated":true,"msg":"Уведомление email"}
+{"level":30,"time":1796138108296,"pid":6892,"method":"POST","path":"/api/users","status":"201","ms":18,"msg":"HTTP"}
+{"level":30,"time":1796138108306,"pid":6892,"method":"GET","path":"/api/users","status":"200","ms":5,"msg":"HTTP"}
+{"level":30,"time":1796138108322,"pid":6892,"method":"GET","path":"/api/users","status":"200","ms":10,"msg":"HTTP"}
+{"level":30,"time":1796138108328,"pid":6892,"method":"GET","path":"/api/users","status":"400","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108333,"pid":6892,"method":"GET","path":"/api/users","status":"400","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108341,"pid":6892,"method":"GET","path":"/api/users/search","status":"200","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108349,"pid":6892,"method":"GET","path":"/api/users","status":"200","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108355,"pid":6892,"method":"GET","path":"/api/users/stats","status":"200","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108361,"pid":6892,"method":"GET","path":"/api/users/export","status":"200","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108371,"pid":6892,"method":"GET","path":"/api/users/export","status":"200","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108379,"pid":6892,"method":"POST","path":"/api/users/import","status":"403","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108393,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc8e","msg":"Профиль создан"}
+{"level":30,"time":1796138108394,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc8e","simulated":true,"msg":"Уведомление email"}
+{"level":30,"time":1796138108394,"pid":6892,"method":"POST","path":"/api/users/import","status":"207","ms":11,"msg":"HTTP"}
+{"level":30,"time":1796138108404,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc8f","msg":"Профиль создан"}
+{"level":30,"time":1796138108405,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc8f","simulated":true,"msg":"Уведомление email"}
+{"level":30,"time":1796138108405,"pid":6892,"method":"POST","path":"/api/users/import","status":"201","ms":7,"msg":"HTTP"}
+{"level":30,"time":1796138108413,"pid":6892,"method":"GET","path":"/api/users/:id/avatar","status":"404","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108428,"pid":6892,"method":"POST","path":"/api/users/:id/avatar","status":"403","ms":8,"msg":"HTTP"}
+{"level":30,"time":1796138108436,"pid":6892,"method":"POST","path":"/api/users/:id/avatar","status":"400","ms":3,"msg":"HTTP"}
+{"level":30,"time":1796138108448,"pid":6892,"method":"POST","path":"/api/users/:id/avatar","status":"413","ms":6,"msg":"HTTP"}
+{"level":30,"time":1796138108472,"pid":6892,"method":"POST","path":"/api/users/:id/avatar","status":"200","ms":19,"msg":"HTTP"}
+{"level":30,"time":1796138108480,"pid":6892,"method":"GET","path":"/api/users/:id/avatar","status":"200","ms":4,"msg":"HTTP"}
+{"level":30,"time":1796138108492,"pid":6892,"userId":"6b0ee47bfdd8a9daec73fc8a","msg":"Профиль скрыт"}
+{"level":30,"time":1796138108492,"pid":6892,"method":"DELETE","path":"/api/users/:id","status":"204","ms":7,"msg":"HTTP"}
+{"level":30,"time":1796138108499,"pid":6892,"method":"GET","path":"/api/users/:id","status":"404","ms":3,"msg":"HTTP"}
+{"level":30,"time":1796138108509,"pid":6892,"method":"GET","path":"/health","status":"200","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108515,"pid":6892,"method":"GET","path":"/ready","status":"200","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108529,"pid":6892,"method":"GET","path":"/metrics","status":"200","ms":10,"msg":"HTTP"}
+{"level":30,"time":1796138108536,"pid":6892,"method":"GET","path":"/api-docs","status":"301","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108541,"pid":6892,"method":"GET","path":"/api-docs/","status":"200","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108545,"pid":6892,"method":"GET","path":"/swagger-assets/init.js","status":"200","ms":0,"msg":"HTTP"}
+{"level":30,"time":1796138108551,"pid":6892,"method":"GET","path":"/swagger-assets/swagger-ui.css","status":"200","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108560,"pid":6892,"method":"GET","path":"/openapi.json","status":"200","ms":0,"msg":"HTTP"}
+{"level":30,"time":1796138108569,"pid":6892,"method":"GET","path":"/api/users","status":"200","ms":3,"msg":"HTTP"}
+{"level":30,"time":1796138108575,"pid":6892,"method":"GET","path":"other","status":"404","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108588,"pid":6892,"method":"GET","path":"/health","status":"200","ms":2,"msg":"HTTP"}
+{"level":30,"time":1796138108594,"pid":6892,"method":"GET","path":"other","status":"429","ms":1,"msg":"HTTP"}
+{"level":30,"time":1796138108620,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc90","msg":"Профиль создан"}
+{"level":30,"time":1796138108622,"pid":6892,"userId":"6b0ee47cfdd8a9daec73fc90","simulated":true,"msg":"Уведомление email"}
+{"level":30,"time":1796138108623,"pid":6892,"method":"POST","path":"/api/users","status":"201","ms":9,"msg":"HTTP"}
+--------------------|---------|----------|---------|---------|----------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+--------------------|---------|----------|---------|---------|----------------------
+All files           |   94.72 |    79.67 |   97.14 |   96.12 |                      
+ src                |   91.71 |    77.64 |    92.5 |   92.81 |                      
+  app.js            |      95 |       75 |    87.5 |   97.43 | 55                   
+  config.js         |     100 |    76.19 |     100 |     100 | 1,8-9,11,21          
+  db.js             |   77.77 |      100 |     100 |   77.77 | 23-24                
+  docs.js           |   88.88 |      100 |   83.33 |   88.23 | 37-38                
+  middleware.js     |   97.87 |    90.32 |     100 |     100 | 19-22,40             
+  server.js         |   77.14 |       55 |   83.33 |   78.12 | 19-20,23,32-33,36-37 
+  validation.js     |     100 |      100 |     100 |     100 |                      
+ src/controllers    |   96.03 |    74.07 |     100 |   97.61 |                      
+  authController.js |     100 |      100 |     100 |     100 |                      
+  userController.js |    95.4 |    74.07 |     100 |   97.29 | 200-201              
+ src/models         |     100 |    72.72 |     100 |     100 |                      
+  user.js           |     100 |    72.72 |     100 |     100 | 9,19-20,26-27,62-89  
+ src/routes         |     100 |      100 |     100 |     100 |                      
+  auth.js           |     100 |      100 |     100 |     100 |                      
+  users.js          |     100 |      100 |     100 |     100 |                      
+ src/services       |    95.5 |    92.85 |     100 |    98.7 |                      
+  auth.js           |   98.03 |       95 |     100 |     100 | 78                   
+  userService.js    |    92.1 |     90.9 |     100 |   96.77 | 45                   
+--------------------|---------|----------|---------|---------|----------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        3.722 s, estimated 4 s
+Ran all test suites.
+
+Повторная проверка перед публикацией, 2 декабря 2026 г.
+Чистая установка из package-lock.json прошла.
+ESLint и 12 тестов (2 набора) прошли. Покрытие строк: 96,12%.
+npm audit: 0 известных уязвимостей.
+Проверены запуск с MongoDB, миграции и команда назначения роли.
+SMTP-уведомление принято локальным тестовым сервером.
+Конфигурации Docker Compose и GitHub Actions прошли проверку.

@@ -1,0 +1,105 @@
+name: CI
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Опубликовать Docker-образ в GHCR'
+        type: boolean
+        default: false
+      deploy_staging:
+        description: 'Передать опубликованный образ в staging'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017
+      MONGODB_DB: lab24_ci
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:coverage
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker build --tag lab24:ci .
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: image
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: echo "ref=ghcr.io/${REPOSITORY,,}:$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - name: Публикация образа
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ${{ steps.image.outputs.ref }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build --tag "$IMAGE" .
+          docker push "$IMAGE"
+
+  staging:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_staging
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: staging
+    concurrency: lab24-staging
+    steps:
+      - name: Передача образа в staging
+        env:
+          DEPLOY_URL: ${{ secrets.STAGING_DEPLOY_URL }}
+          IMAGE: ${{ needs.publish.outputs.image }}
+        run: |
+          if [[ -z "$DEPLOY_URL" ]]; then
+            echo 'Задайте STAGING_DEPLOY_URL для окружения staging.' >&2
+            exit 1
+          fi
+          body=$(jq -cn --arg image "$IMAGE" '{image: $image}')
+          curl --fail --silent --show-error --proto '=https' --max-time 60 \
+            --request POST --header 'Content-Type: application/json' --data "$body" \
+            --output /dev/null "$DEPLOY_URL"
