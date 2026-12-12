@@ -1,0 +1,22 @@
+{
+  "name": "lab22",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Голубович Алиса",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node migrations/index.js",
+    "migrate:rollback": "node migrations/index.js down",
+    "connect": "node mysql-connect.js",
+    "crud": "node mysql-crud.js",
+    "errors": "node --expose-gc mysql-errors.js",
+    "dao": "node mysql-dao.js"
+  },
+  "dependencies": {
+    "@koa/bodyparser": "^6.0.0",
+    "@koa/router": "^13.1.0",
+    "koa": "^2.16.0",
+    "mysql2": "^3.14.0"
+  }
+}
